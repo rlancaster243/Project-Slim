@@ -1,29 +1,14 @@
 # Experiment 2: Can the Transformer beat a good n-gram?
 
-This is the plan for the next Project Slim experiment. I'm writing it down before any of the code exists. Once I've filled in my predictions below, I'll tag this commit `spec-exp2-v1`, and that tag is the line in the sand. If I change anything after that, it goes in the Amendments section at the bottom with the date and the reason. I won't quietly edit the plan once results start coming in.
+This is the plan for the next Project Slim experiment. I'm writing it down before any of the code exists, and I'll tag this commit `spec-exp2-v1`, and that tag is the line in the sand. If I change anything after that, it goes in the Amendments section at the bottom with the date and the reason. I won't quietly edit the plan once results start coming in.
 
-I'm using an agent to write the implementation. I'm saying so up front because it changes what this repo can prove. The code is not evidence of my skill. The plan, the predictions, the tests that catch bugs, and the record of what I rejected are.
+I'm using an agent to write the implementation. I'm saying so up front because it changes what this repo can prove. The code is not evidence of my skill. The plan, the tests that catch bugs, and the record of what I rejected are.
 
 ## The question
 
 The README already has one awkward result. At 6,000 training steps, a smoothed count model that looks back four characters beat my 22,347-parameter Transformer, on both the 2024-only data and the expanded data. That result came from one seed, scratch code I didn't keep, and a validation set I'd already looked at many times. So I don't fully trust it either way.
 
 What I want to know is simple. On this dataset, is there any training budget or data size where the Transformer beats a well-smoothed n-gram on next-character loss? And does the answer still hold on names the models have never seen and I have never looked at?
-
-## My predictions
-
-I'm filling this in before the tag. The point is to be checkably right or wrong, so I'm committing to an answer on each one instead of hedging.
-
-| # | Question | My prediction | Why I think so |
-|---|---|---|---|
-| P1 | Best n-gram order on the 2024-only data | | |
-| P2 | Transformer vs. n-gram at 6,000 steps, 2024-only data (win, lose, or too close to call) | | |
-| P3 | The same comparison on the expanded data | | |
-| P4 | Does the extra data help the Transformer or the n-gram more? | | |
-| P5 | How big the gap between validation and test loss will be, and which way it goes | | |
-| P6 | How many steps the Transformer needs to beat the one-character bigram (2.4789) | | |
-
-Some numbers worth keeping in mind. The 2024 training set has 187,129 next-character targets. There are 27 symbols. Names are short, so most of the useful information is close by. A four-character history has about 531,000 possible combinations, which is nearly three times the number of targets I have. Most long histories will be seen once or never.
 
 ## Data
 
@@ -61,7 +46,7 @@ I'm setting the rules now so I can't bend them later.
 - The **n-gram wins** only if the interval is entirely below zero *and* all three seeds lose on their own.
 - Anything else is **too close to call**, and I'll report it that way. I won't add more seeds after seeing the results just to break a tie.
 
-The results go in one table. Each row is a training set and step count. The columns are the Transformer's mean and spread across seeds, the best n-gram, the interval, and the verdict. Under the table, each of my six predictions gets one line saying whether I was right. The ones I got wrong get the same space as the ones I got right.
+The results go in one table. Each row is a training set and step count. The columns are the Transformer's mean and spread across seeds, the best n-gram, the interval, and the verdict. Results that go against the Transformer get the same space as results that favor it.
 
 ## Tests that must catch real bugs
 
@@ -89,10 +74,10 @@ I'll be watching especially for leakage, the metric quietly changing meaning, hy
 
 ## Order of work
 
-1. This spec with my predictions filled in, plus the tests (still failing or skipped) and `data/HASHES`. Commit, then tag `spec-exp2-v1`.
+1. This spec, plus the tests (still failing or skipped) and `data/HASHES`. Commit, then tag `spec-exp2-v1`.
 2. The implementation: `ngram.py`, new flags on `train.py` (`--seed`, `--steps`, `--train-set`), `run_grid.py`, and `evaluate_test.py`.
 3. `tests/MUTATIONS.md`, showing each test failing on its bug and then passing.
-4. `results/val.json`, the README table, and the prediction scorecard.
+4. `results/val.json` and the README table.
 5. One run of `evaluate_test.py`, with `results/test.json` committed untouched.
 6. The finished `REVIEW_LOG.md`.
 
