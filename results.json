@@ -1,0 +1,17 @@
+{
+  "parameters": 22347,
+  "steps": 1000,
+  "training_seconds": 6.963268991000007,
+  "train_loss": 2.1484760004960544,
+  "heldout_loss": 2.171805865627396,
+  "examples": [
+    "madyaa",
+    "baraley",
+    "aviana",
+    "rovert",
+    "jaelila",
+    "makirah",
+    "emroit",
+    "cogir"
+  ]
+}
