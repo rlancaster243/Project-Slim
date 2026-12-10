@@ -2,20 +2,30 @@
 
 How much spelling can a model learn from first names alone? Project Slim trains one randomly initialized Transformer to predict the next character of a name. The whole pipeline fits in two Python files.
 
-## Run it
+## See the saved model in action
 
-Unzip the bundle, open the project-slim directory, and run these commands from that directory. The recorded cloud run used Linux, Python 3.12.14, and the CPU build of PyTorch 2.9.1.
+Open the repository directory. On Linux with Python 3.12, set up CPU PyTorch and draw eight names from the included checkpoint:
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+python train.py --sample
+```
+
+The first three draws are `madyaa`, `baraley`, and `aviana`. Sampling uses a fixed seed.
+
+## Reproduce training from scratch
+
+In the same environment, run:
+
+```sh
 python fetch.py
 python train.py
 python train.py --sample
 ```
 
-The bundle includes the exact split, so you can also train offline once PyTorch is installed. To sample the included checkpoint, skip the fetch and training commands. Training writes slim.pt and results.json in the current directory. Sampling reloads the weights and uses a fixed seed.
+The first command rebuilds the included split from the public source. The second starts with random weights and replaces slim.pt and results.json. The third reloads the new checkpoint. The recorded run used Python 3.12.14. For offline training after setup, use the included split and skip the fetch.
 
 ## Follow one example
 
@@ -39,3 +49,11 @@ Held-out loss measures how well next-character predictions transfer to unseen sp
 | Held-out | 2.1718 |
 
 Samples in draw order — madyaa, baraley, aviana, rovert, jaelila, makirah, emroit, cogir.
+
+## Compare with a model that remembers one character
+
+Run `python bigram.py`. For a prefix like `ann`, the bigram predicts the next character using only the final `n`. It counts adjacent symbols in the training split and adds one to each possible pair before converting counts to probabilities. Both models score the same 20,867 held-out targets, including the first letter and final dot of every name, with padding ignored. On this split the bigram scored **2.4789** nats per target and the Transformer scored **2.1718**. The Transformer assigned higher probability to the observed next characters on average.
+
+## Try one change
+
+How much does the model learn in its first 100 updates? In a spare checkout, change `STEPS = 1000` to `STEPS = 100` in train.py. Keep the included data files and seeds as they are. Run `python train.py` and compare its held-out loss with 2.1718. Then run `python train.py --sample` and compare the eight draws above. Using the same sampling seed makes differences easier to spot.
