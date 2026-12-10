@@ -1,6 +1,6 @@
 # Experiment 2: Can the Transformer beat a good n-gram?
 
-This is the plan for the next Project Slim experiment. I'm writing it down before any of the code exists, and I'll tag this commit `spec-exp2-v1`, and that tag is the line in the sand. If I change anything after that, it goes in the Amendments section at the bottom with the date and the reason. I won't quietly edit the plan once results start coming in.
+This is the plan for the next Project Slim experiment. I'm writing it down before any of the code exists. I'll tag this commit `spec-exp2-v1`, and that tag is the line in the sand. If I change anything after that, it goes in the Amendments section at the bottom with the date and the reason. I won't quietly edit the plan once results start coming in.
 
 I'm using an agent to write the implementation. I'm saying so up front because it changes what this repo can prove. The code is not evidence of my skill. The plan, the tests that catch bugs, and the record of what I rejected are.
 
